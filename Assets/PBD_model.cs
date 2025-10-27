@@ -4,11 +4,11 @@ using System.Collections;
 public class PBD_model: MonoBehaviour {
 
 	float 		t= 0.0333f;
-	float		damping= 0.99f;
+	float		damping= 0.95f;
 	int[] 		E;
 	float[] 	L;
 	Vector3[] 	V;
-	float       w_old = 0.2f;
+	float       w_old = 0.5f;
 	float       r = 2.7f;
 
 
@@ -205,7 +205,7 @@ public class PBD_model: MonoBehaviour {
 		}
 		mesh.vertices = X;
 
-		for(int l=0; l<32; l++)
+		for(int l=0; l<64; l++)
 			Strain_Limiting ();
 
 		Collision_Handling ();
